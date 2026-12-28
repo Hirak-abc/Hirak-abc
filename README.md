@@ -58,12 +58,6 @@ A multi-tenant restaurant management platform built with Next.js, Supabase and R
 - Fixed new dine-in orders being accepted outside opening hours
 - Fixed Razorpay refund lookups stopping at the first 100 results
 
-#### [SoilSavant](https://github.com/PREM2450/SoilSavant) · [3 merged PRs](https://github.com/PREM2450/SoilSavant/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged)
-Early project setup.
-
-- Created the `index.html` page
-- Added the README and MIT license, and later corrected the license
-
 <div align="center">
 
 ### 🏆 GitHub Trophies
