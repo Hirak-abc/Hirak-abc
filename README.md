@@ -1,100 +1,61 @@
-<h2 align="center">Hi 👋! I'm Hirak Nath, a junior at Sitare University, Lucknow</h2>
+<div align="center">
 
-###
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:6e40c9,100:0d1117&height=200&section=header&text=Hirak%20Nath&fontSize=52&fontColor=f0f6fc&fontAlignY=36&desc=Junior%20at%20Sitare%20University%2C%20Lucknow&descSize=18&descAlignY=58" width="100%" alt="Hirak Nath, junior at Sitare University, Lucknow" />
+
+<a href="https://www.linkedin.com/in/hirak-nath-898a122b1"><img src="https://img.shields.io/badge/LinkedIn-161b22?style=for-the-badge" alt="LinkedIn" /></a>
+<a href="https://x.com/_hiraknath"><img src="https://img.shields.io/badge/X-161b22?style=for-the-badge&logo=x&logoColor=white" alt="X" /></a>
+<a href="https://www.instagram.com/hirak.__/"><img src="https://img.shields.io/badge/Instagram-161b22?style=for-the-badge&logo=instagram&logoColor=E4405F" alt="Instagram" /></a>
+<a href="https://mail.google.com/mail/?view=cm&fs=1&to=hiraknath816@gmail.com"><img src="https://img.shields.io/badge/Gmail-161b22?style=for-the-badge&logo=gmail&logoColor=D14836" alt="Gmail" /></a>
+
+</div>
+
+<br />
+
+<img align="right" height="150" src="https://raw.githubusercontent.com/Hirak-abc/Hirak-abc/main/luffy.gif" alt="Luffy" />
+
+### 🛠️ Tech Stack
+
+<img src="https://img.shields.io/badge/Python-161b22?style=for-the-badge&logo=python&logoColor=FFD43B" alt="Python" />
+<img src="https://img.shields.io/badge/Java-161b22?style=for-the-badge&logo=openjdk&logoColor=F89820" alt="Java" />
+<img src="https://img.shields.io/badge/JavaScript-161b22?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
+<img src="https://img.shields.io/badge/TypeScript-161b22?style=for-the-badge&logo=typescript&logoColor=3178C6" alt="TypeScript" />
+<img src="https://img.shields.io/badge/React-161b22?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+<img src="https://img.shields.io/badge/Node.js-161b22?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E" alt="Node.js" />
+<img src="https://img.shields.io/badge/HTML5-161b22?style=for-the-badge&logo=html5&logoColor=E34F26" alt="HTML5" />
+<img src="https://img.shields.io/badge/CSS3-161b22?style=for-the-badge&logo=css&logoColor=1572B6" alt="CSS3" />
+<img src="https://img.shields.io/badge/MySQL-161b22?style=for-the-badge&logo=mysql&logoColor=4DA9D0" alt="MySQL" />
+<img src="https://img.shields.io/badge/Pandas-161b22?style=for-the-badge&logo=pandas&logoColor=E70488" alt="Pandas" />
+<img src="https://img.shields.io/badge/Selenium-161b22?style=for-the-badge&logo=selenium&logoColor=43B02A" alt="Selenium" />
+
+<br clear="both" />
+
+---
 
 <div align="center">
-  <a href="https://github.com/Hirak-abc">
-    <img src="https://github-readme-stats.vercel.app/api?username=Hirak-abc&hide_title=false&hide_rank=false&show_icons=true&include_all_commits=true&count_private=true&disable_animations=false&theme=dracula&locale=en&hide_border=false" height="150" alt="GitHub contribution stats" />
-  </a>
-  <a href="https://github.com/Hirak-abc">
-    <img src="https://github-readme-stats.vercel.app/api/top-langs?username=Hirak-abc&locale=en&hide_title=false&layout=compact&card_width=320&langs_count=5&theme=dracula&hide_border=false" height="150" alt="Top languages used" />
-  </a>
-</div>
 
+### 🏆 GitHub Trophies
 
-###
+<img src="./profile/trophies.svg" width="100%" alt="GitHub trophies" />
 
-<!-- GitHub Trophies -->
-<p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=Hirak-abc&theme=dracula&no-frame=true&no-bg=true&margin-w=15" alt="github trophies" />
-</p>
+### 📊 GitHub Stats
 
-###
+<img src="./profile/stats.svg" width="49%" alt="GitHub activity and streaks" />
+<img src="./profile/languages.svg" width="49%" alt="Most used languages" />
 
-<img align="right" height="130" src="https://raw.githubusercontent.com/Hirak-abc/Hirak-abc/main/luffy.gif" />
+### 🎖️ Holopin Badge Board
 
-###
+<a href="https://holopin.io/@hirakabc"><img src="https://holopin.me/hirakabc" width="100%" alt="Holopin badges of @hirakabc" /></a>
 
-<div align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" height="30" alt="python logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" height="30" alt="html5 logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" height="30" alt="css3 logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" height="30" alt="javascript logo" />
-  <img width="12" />
-  <img src="https://upload.wikimedia.org/wikipedia/commons/e/ed/Pandas_logo.svg" height="30" alt="pandas logo" />
-  <img width="12" />
-  <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Selenium_Logo.png" height="30" alt="selenium logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" height="30" alt="typescript logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" height="30" alt="react logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" height="30" alt="sql logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" height="30" alt="java logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" height="30" alt="nodejs logo" />
-</div>
+🏅 <a href="https://github.com/Hirak-abc?tab=achievements">See my GitHub achievements</a>
 
-###
+### 🧩 LeetCode
 
-<p align="left">🤝 Feel free to connect with me on the platforms below!</p>
+<img src="https://leetcard.jacoblin.cool/hirak__?theme=dark&ext=heatmap" alt="LeetCode stats" />
 
-<div align="left">
-  <a href="https://www.instagram.com/hirak.__/?hl=en" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/static/v1?message=Instagram&logo=instagram&label=&color=E4405F&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="Instagram logo">
-  </a>
-  <a href="https://x.com/_hiraknath" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/static/v1?message=X&logo=X&label=&color=000000&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="X logo">
-  </a>
-  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hiraknath816@gmail.com" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/static/v1?message=Gmail&logo=gmail&label=&color=D14836&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="Gmail logo">
-  </a>
-  <a href="https://www.linkedin.com/in/hirak-nath-898a122b1" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/static/v1?message=LinkedIn&logo=linkedin&label=&color=0077B5&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="LinkedIn logo">
-  </a>
-</div>
+### 🐍 Contribution Snake
 
-###
- 
-🏅Take a look at the cool badges I've earned on GitHub! 👉 [My Achievements](https://github.com/users/Hirak-abc/achievements)
+<img src="https://raw.githubusercontent.com/Hirak-abc/Hirak-abc/output/snake.svg" width="100%" alt="Snake eating my contributions" />
 
-<h3 align="left">🎖️ Holopin Badge Board:</h3>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:6e40c9,100:0d1117&height=100&section=footer" width="100%" alt="" />
 
-[![An image of @hirakabc's Holopin badges, which is a link to view their full Holopin profile](https://holopin.me/hirakabc)](https://holopin.io/@hirakabc)
-
-
-<br clear="both">
-
-<!-- Snake Animation -->
-<div align="center">
-  <img src="https://raw.githubusercontent.com/Hirak-abc/Hirak-abc/output/snake.svg" alt="Snake animation" />
-</div>
-
-<div align="center">
-  <img src="https://leetcard.jacoblin.cool/hirak__?theme=transparent&ext=heatmap&font=baloo" alt="LeetCode Stats"/>
-</div>
-
-
-<!-- GitHub Streak -->
-<div align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=Hirak-abc&theme=dracula&hide_border=true" alt="GitHub Streak" />
-</div>
-
-<!-- Line-Style Contribution Chart -->
-<div align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Hirak-abc&theme=dracula" alt="Line style contribution chart" />
 </div>
