@@ -36,7 +36,6 @@
 
 <a href="https://holopin.io/@hirakabc"><img src="https://holopin.me/hirakabc" width="100%" alt="Holopin badges of @hirakabc" /></a>
 
-🏅 <a href="https://github.com/Hirak-abc?tab=achievements">See my GitHub achievements</a>
 
 ### 🧩 LeetCode
 
