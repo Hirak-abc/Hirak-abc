@@ -45,16 +45,24 @@
 
 ### 🌍 Open Source Contributions
 
-| Project | Merged PRs | What I worked on |
-| :-- | :-: | :-- |
-| <a href="https://github.com/NAMAN-VERMA-02/wirecheck/pulls?q=is%3Apr+author%3AHirak-abc">NAMAN-VERMA-02/wirecheck</a> | 7 | Jupyter notebook checks, async caller checks and claim verification |
-| <a href="https://github.com/bhav-17/DineOS/pulls?q=is%3Apr+author%3AHirak-abc">bhav-17/DineOS</a> | 2 | Opening-hours ordering rules and Razorpay refund pagination |
-| <a href="https://github.com/PREM2450/SoilSavant/pulls?q=is%3Apr+author%3AHirak-abc">PREM2450/SoilSavant</a> | 3 | Web page, README and license |
-| <a href="https://github.com/Luson045/mosaa-counselling/pulls?q=is%3Apr+author%3AHirak-abc">Luson045/mosaa-counselling</a> | 1 | Web page update |
-| <a href="https://github.com/Luson045/jee-books/pulls?q=is%3Apr+author%3AHirak-abc">Luson045/jee-books</a> | 1 | README |
-| <a href="https://github.com/Ouroboros-0/yolo_badge/pulls?q=is%3Apr+author%3AHirak-abc">Ouroboros-0/yolo_badge</a> | 1 | Python script |
-| <a href="https://github.com/firstcontributions/first-contributions/pulls?q=is%3Apr+author%3AHirak-abc">firstcontributions/first-contributions</a> | 1 | Contributor list |
-| <a href="https://github.com/yfosp/start-here/pulls?q=is%3Apr+author%3AHirak-abc">yfosp/start-here</a> | 1 | Contributor list |
+#### [wirecheck](https://github.com/NAMAN-VERMA-02/wirecheck) · [7 merged PRs](https://github.com/NAMAN-VERMA-02/wirecheck/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged)
+A Python tool that checks whether a coding agent's "done, tests pass" is actually true.
+
+- Added checks for the code cells of Jupyter notebooks, including module attributes
+- Added checks for `mock.patch` targets and async callers
+- Extended claim checking to lint, type-check and new-dependency claims, and to partial test runs
+
+#### [DineOS](https://github.com/bhav-17/DineOS) · [2 merged PRs](https://github.com/bhav-17/DineOS/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged)
+A multi-tenant restaurant management platform built with Next.js, Supabase and Razorpay.
+
+- Fixed new dine-in orders being accepted outside opening hours
+- Fixed Razorpay refund lookups stopping at the first 100 results
+
+#### [SoilSavant](https://github.com/PREM2450/SoilSavant) · [3 merged PRs](https://github.com/PREM2450/SoilSavant/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged)
+Early project setup.
+
+- Created the `index.html` page
+- Added the README and MIT license, and later corrected the license
 
 <div align="center">
 
