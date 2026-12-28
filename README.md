@@ -2,6 +2,8 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:6e40c9,100:0d1117&height=200&section=header&text=Hirak%20Nath&fontSize=52&fontColor=f0f6fc&fontAlignY=36&desc=Junior%20at%20Sitare%20University%2C%20Lucknow&descSize=18&descAlignY=58" width="100%" alt="Hirak Nath, junior at Sitare University, Lucknow" />
 
+<img src="./profile/typing.svg" width="720" alt="Full-stack and open source developer, junior at Sitare University" />
+
 <a href="https://www.linkedin.com/in/hirak-nath-898a122b1"><img src="https://img.shields.io/badge/LinkedIn-161b22?style=for-the-badge" alt="LinkedIn" /></a>
 <a href="https://x.com/_hiraknath"><img src="https://img.shields.io/badge/X-161b22?style=for-the-badge&logo=x&logoColor=white" alt="X" /></a>
 <a href="https://www.instagram.com/hirak.__/"><img src="https://img.shields.io/badge/Instagram-161b22?style=for-the-badge&logo=instagram&logoColor=E4405F" alt="Instagram" /></a>
@@ -43,20 +45,83 @@
 
 ---
 
+### 🚀 Things I've Built
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<h4><a href="https://github.com/Hirak-abc/Downshift-LLM">📉 Downshift</a></h4>
+<a href="https://downshift-llm-one.vercel.app"><img src="https://raw.githubusercontent.com/Hirak-abc/Downshift-LLM/HEAD/docs/screenshot-calculator-results.png" width="100%" alt="Downshift showing possible monthly savings on an LLM bill" /></a>
+<p><b>What should your LLM API bill be?</b> Prices your workload across 23 models from 6 providers and shows where to save.</p>
+<p><a href="https://downshift-llm-one.vercel.app">Try it live</a> · <a href="https://youtu.be/drtGA6Sfn-E">2-min demo</a></p>
+</td>
+<td width="50%" valign="top">
+<h4><a href="https://github.com/Hirak-abc/Eddy">🌀 Eddy</a></h4>
+<p><b>Marketing and rewards for local shops.</b> AI-made flyers, social publishing, and QR codes that bring customers in to spin for discounts.</p>
+<p>Built in a team of four. My part: backend, Meta integration and Clerk auth.</p>
+<p><code>React</code> <code>TypeScript</code> <code>Express</code> <code>Convex</code> <code>Gemini</code></p>
+<p><a href="https://eddyofficial.in">Visit Eddy</a></p>
+</td>
+</tr>
+</table>
+
+---
+
 ### 🌍 Open Source Contributions
 
-#### [wirecheck](https://github.com/NAMAN-VERMA-02/wirecheck) · [7 merged PRs](https://github.com/NAMAN-VERMA-02/wirecheck/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged)
-A Python tool that checks whether a coding agent's "done, tests pass" is actually true.
+**12 merged pull requests across 4 projects**
 
-- Added checks for the code cells of Jupyter notebooks, including module attributes
-- Added checks for `mock.patch` targets and async callers
-- Extended claim checking to lint, type-check and new-dependency claims, and to partial test runs
+<table>
+<tr>
+<td width="50%" valign="top">
+<h4><a href="https://github.com/NAMAN-VERMA-02/wirecheck">wirecheck</a></h4>
+<a href="https://github.com/NAMAN-VERMA-02/wirecheck/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged"><img src="https://img.shields.io/badge/merged_PRs-7-8957e5?style=flat-square&logo=git&logoColor=white" alt="7 merged PRs" /></a>
+<p>Checks whether a coding agent's "done, tests pass" is actually true.</p>
+<ul><li>Checks for Jupyter notebook code cells</li><li>Checks for <code>mock.patch</code> targets and async callers</li><li>Claim checks for lint, types, dependencies and partial test runs</li></ul>
+</td>
+<td width="50%" valign="top">
+<h4><a href="https://github.com/praveshjainnn/CollabAI">CollabAI</a></h4>
+<a href="https://github.com/praveshjainnn/CollabAI/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged"><img src="https://img.shields.io/badge/merged_PRs-2-8957e5?style=flat-square&logo=git&logoColor=white" alt="2 merged PRs" /></a>
+<p>A real-time collaborative document editor with AI.</p>
+<ul><li>Wrote tests for DOCX export</li><li>Then fixed the five export bugs those tests found</li></ul>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h4><a href="https://github.com/bhav-17/DineOS">DineOS</a></h4>
+<a href="https://github.com/bhav-17/DineOS/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged"><img src="https://img.shields.io/badge/merged_PRs-2-8957e5?style=flat-square&logo=git&logoColor=white" alt="2 merged PRs" /></a>
+<p>Multi-tenant restaurant management with Next.js, Supabase and Razorpay.</p>
+<ul><li>Blocked dine-in orders outside opening hours</li><li>Fixed refund lookups stopping at 100 results</li></ul>
+</td>
+<td width="50%" valign="top">
+<h4><a href="https://github.com/SynthReaper/Kenri">Kenri</a></h4>
+<a href="https://github.com/SynthReaper/Kenri/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged"><img src="https://img.shields.io/badge/merged_PRs-1-8957e5?style=flat-square&logo=git&logoColor=white" alt="1 merged PRs" /></a>
+<p>A public benefits directory that checks eligibility privately in your browser.</p>
+<ul><li>Stopped the screener comparing incomes across different currencies</li></ul>
+</td>
+</tr>
+</table>
 
-#### [DineOS](https://github.com/bhav-17/DineOS) · [2 merged PRs](https://github.com/bhav-17/DineOS/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged)
-A multi-tenant restaurant management platform built with Next.js, Supabase and Razorpay.
+#### ⚡ Recently Merged
 
-- Fixed new dine-in orders being accepted outside opening hours
-- Fixed Razorpay refund lookups stopping at the first 100 results
+<!--RECENT:START-->
+- 🟣 [fix: handle DOCX export edge cases](https://github.com/praveshjainnn/CollabAI/pull/29) · **CollabAI** · 28 Dec 2026
+- 🟣 [test: add DOCX export tests and edge cases](https://github.com/praveshjainnn/CollabAI/pull/28) · **CollabAI** · 28 Dec 2026
+- 🟣 [fix(web): compare screener income only with same-currency schemes (\#402)](https://github.com/SynthReaper/Kenri/pull/465) · **Kenri** · 28 Dec 2026
+- 🟣 [feat(WC101): check the targets of mock.patch](https://github.com/NAMAN-VERMA-02/wirecheck/pull/394) · **wirecheck** · 28 Dec 2026
+- 🟣 [Feat/wc202 async callers](https://github.com/NAMAN-VERMA-02/wirecheck/pull/391) · **wirecheck** · 28 Dec 2026
+- 🟣 [feat(WC103): check module attributes in Jupyter notebooks (\#279)](https://github.com/NAMAN-VERMA-02/wirecheck/pull/387) · **wirecheck** · 28 Dec 2026
+<!--RECENT:END-->
+
+<details>
+<summary><b>🌱 Where I started</b></summary>
+<br />
+
+- [mosaa-counselling](https://github.com/Luson045/mosaa-counselling/pull/1): a change to the landing page
+- [jee-books](https://github.com/Luson045/jee-books/pull/1): added the README
+- [first-contributions](https://github.com/firstcontributions/first-contributions/pull/98382): my very first pull request flow
+
+</details>
 
 <div align="center">
 

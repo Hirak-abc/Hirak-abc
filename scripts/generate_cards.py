@@ -1,7 +1,9 @@
-"""Builds the profile cards from the GitHub API into profile/*.svg (standard library only)."""
+"""Builds the profile cards (profile/*.svg) and the recently-merged list in README.md."""
 import datetime as dt
 import json
 import os
+import re
+import urllib.parse
 import urllib.request
 from html import escape
 
@@ -23,6 +25,30 @@ def gql(query, **variables):
     if body.get("errors"):
         raise SystemExit(f"GitHub API error: {body['errors']}")
     return body["data"]
+
+
+# practice and badge repos, left out of the open source numbers
+SKIP = {"firstcontributions/first-contributions", "yfosp/start-here", "Ouroboros-0/yolo_badge", "PREM2450/SoilSavant",
+        "Luson045/mosaa-counselling", "Luson045/jee-books"}
+
+
+def merged_prs():
+    """Public pull requests merged into other people's repositories, newest first."""
+    q = urllib.parse.quote(f"author:{USER} -user:{USER} is:pr is:merged is:public")
+    items, page = [], 1
+    while True:
+        req = urllib.request.Request(
+            f"https://api.github.com/search/issues?q={q}&per_page=100&page={page}",
+            headers={"Authorization": f"bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"})
+        with urllib.request.urlopen(req, timeout=60) as res:
+            batch = json.load(res)["items"]
+        items += batch
+        if len(batch) < 100:
+            break
+        page += 1
+    prs = [{"repo": i["repository_url"].split("/repos/")[1], "title": i["title"], "url": i["html_url"],
+            "merged": i["pull_request"]["merged_at"][:10]} for i in items]
+    return sorted((p for p in prs if p["repo"] not in SKIP), key=lambda p: p["merged"], reverse=True)
 
 
 def fetch():
@@ -62,13 +88,17 @@ def fetch():
             size, color = langs.get(name, (0, edge["node"]["color"] or MUTED))
             langs[name] = (size + edge["size"], color)
 
+    merged = merged_prs()
     created = dt.date.fromisoformat(user["createdAt"][:10])
     return {
         "stars": sum(r["stargazerCount"] for r in repos), "commits": commits,
         "prs": user["pullRequests"]["totalCount"], "issues": user["issues"]["totalCount"],
         "reviews": reviews, "repos": len(repos), "followers": user["followers"]["totalCount"],
         "years": (dt.date.today() - created).days // 365, "total": total,
-        "days": days, "langs": langs,
+        "days": days, "langs": langs, "merged_list": merged, "merged": len(merged),
+        "projects": len({p["repo"] for p in merged}), "languages": len(langs),
+        "streak": streaks(days, dt.date.today().isoformat())[1],
+        "active": sum(1 for n in days.values() if n), "best": max(days.values(), default=0),
     }
 
 
@@ -127,32 +157,70 @@ def langs_card(d):
     return card(440, 200, body)
 
 
-# (label, key, thresholds for ranks C, B, A, S)
-TROPHIES = [("Commits", "commits", (1, 100, 500, 2000)), ("Pull Requests", "prs", (1, 10, 50, 200)),
-            ("Repositories", "repos", (1, 10, 30, 80)), ("Stars", "stars", (1, 10, 100, 500)),
-            ("Followers", "followers", (1, 10, 50, 200)), ("Issues", "issues", (1, 10, 50, 200)),
-            ("Reviews", "reviews", (1, 10, 50, 200)), ("Years on GitHub", "years", (1, 2, 4, 7))]
+# (label, key, icon, thresholds for ranks C, B, A, S)
+TROPHIES = [
+    ("Commits", "commits", "cup", (1, 100, 500, 2000)), ("Pull Requests", "prs", "cup", (1, 10, 50, 200)),
+    ("Merged Upstream", "merged", "medal", (1, 5, 10, 50)), ("Open Source Projects", "projects", "medal", (1, 3, 5, 15)),
+    ("Contributions", "total", "star", (1, 200, 1000, 5000)), ("Longest Streak", "streak", "flame", (1, 7, 30, 100)),
+    ("Active Days", "active", "flame", (1, 50, 150, 365)), ("Best Single Day", "best", "bolt", (1, 10, 30, 75)),
+    ("Repositories", "repos", "shield", (1, 10, 30, 80)), ("Languages", "languages", "shield", (1, 3, 6, 12)),
+    ("Stars", "stars", "star", (1, 10, 100, 500)), ("Followers", "followers", "medal", (1, 10, 50, 200)),
+    ("Issues", "issues", "bolt", (1, 10, 50, 200)), ("Reviews", "reviews", "shield", (1, 10, 50, 200)),
+    ("Years on GitHub", "years", "cup", (1, 2, 4, 7))]
 RANKS = [("-", BORDER), ("C", "#cd7f32"), ("B", "#c0c7d1"), ("A", GOLD), ("S", CYAN)]
-CUP = ('M-16-20H16V-6C16 4 9 11 3 12V19H11V25H-11V19H-3V12C-9 11-16 4-16-6Z'
-       'M-16-16H-24V-10C-24-3-19 2-13 3L-15-2C-18-4-20-6-20-10V-12H-16Z'
-       'M16-16H24V-10C24-3 19 2 13 3L15-2C18-4 20-6 20-10V-12H16Z')
+ICONS = {
+    "cup": ("M-16-20H16V-6C16 4 9 11 3 12V19H11V25H-11V19H-3V12C-9 11-16 4-16-6Z"
+            "M-16-16H-24V-10C-24-3-19 2-13 3L-15-2C-18-4-20-6-20-10V-12H-16Z"
+            "M16-16H24V-10C24-3 19 2 13 3L15-2C18-4 20-6 20-10V-12H16Z"),
+    "medal": "M-18-26H-6L2-10H-10ZM18-26H6L-2-10H10ZM0-12A19 19 0 1 1-.1-12Z",
+    "star": "M0-26L7-9L26-7L12 6L16 25L0 15L-16 25L-12 6L-26-7L-7-9Z",
+    "flame": "M2-27C4-14 20-8 20 8C20 19 11 26 0 26S-20 19-20 8C-20 0-15-6-10-10C-10-3-7 0-3 1C-8-11-5-20 2-27Z",
+    "bolt": "M5-27L-17 4H-3L-7 27L17-6H3Z",
+    "shield": "M0-26L22-17V0C22 13 12 22 0 27C-12 22-22 13-22 0V-17Z",
+}
+STYLE = ("<style>.t{animation:in .6s ease-out both}@keyframes in{from{opacity:0}to{opacity:1}}"
+         ".s{animation:shine 4s ease-in-out infinite}@keyframes shine{0%,70%,100%{opacity:1}85%{opacity:.55}}</style>")
 
 
 def trophy_card(d):
-    body = title("Trophy Cabinet")
-    for i, (label, key, marks) in enumerate(TROPHIES):
+    earned = [t for t in TROPHIES if d[t[1]] > 0]
+    body = STYLE + title("Trophy Cabinet") + text(856, 36, f"{len(earned)} unlocked", 13, MUTED, 600, "end")
+    for i, (label, key, icon, marks) in enumerate(earned):
         value = d[key]
         level = sum(value >= m for m in marks)
         rank, color = RANKS[level]
-        x, y = 24 + (i % 4) * 212, 66 + (i // 4) * 154
-        body += f'<rect x="{x}" y="{y}" width="196" height="140" rx="12" fill="#161b22" stroke="{color}"/>'
-        body += f'<path d="{CUP}" transform="translate({x+98} {y+42})" fill="{color}"/>'
-        body += text(x + 98, y + 42, rank, 15, BG, 800, "middle")
-        body += text(x + 98, y + 96, label, 14, TEXT, 700, "middle")
+        row = i // 5
+        in_row = min(5, len(earned) - row * 5)
+        x = 24 + (5 - in_row) * 84 + (i % 5) * 168
+        y = 66 + row * 154
         nxt = f"next rank at {marks[level]:,}" if level < 4 else "top rank"
-        body += text(x + 98, y + 116, f"{value:,}", 13, GOLD, 600, "middle")
-        body += text(x + 98, y + 131, nxt, 10, MUTED, 400, "middle")
-    return card(880, 380, body)
+        body += f'<g class="t" style="animation-delay:{i * .08:.2f}s">'
+        body += f'<rect x="{x}" y="{y}" width="160" height="142" rx="12" fill="#161b22" stroke="{color}"/>'
+        body += (f'<g transform="translate({x+80} {y+42})"><path class="s" style="animation-delay:{i * .25:.2f}s" '
+                 f'd="{ICONS[icon]}" fill="{color}"/></g>')
+        body += text(x + 80, y + 90, f"{value:,}", 20, TEXT, 800, "middle")
+        body += text(x + 80, y + 109, label, 12, TEXT, 600, "middle")
+        body += text(x + 80, y + 126, f"Rank {rank} · {nxt}", 10, MUTED, 400, "middle")
+        body += "</g>"
+    return card(880, 74 + 154 * ((len(earned) + 4) // 5), body)
+
+
+def md(value):
+    """Keeps a pull request title from being read as Markdown or HTML."""
+    return re.sub(r"([\\`*_\[\]|@#])", r"\\\1", escape(value, quote=False))
+
+
+def update_readme(prs, path="README.md", limit=6):
+    with open(path, encoding="utf-8") as f:
+        readme = f.read()
+    lines = []
+    for p in prs[:limit]:
+        date = dt.date.fromisoformat(p["merged"]).strftime("%d %b %Y")
+        lines.append(f'- 🟣 [{md(p["title"])}]({p["url"]}) · **{p["repo"].split("/")[1]}** · {date}')
+    block = "<!--RECENT:START-->\n" + "\n".join(lines) + "\n<!--RECENT:END-->"
+    new = re.sub(r"<!--RECENT:START-->.*?<!--RECENT:END-->", lambda _: block, readme, flags=re.S)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(new)
 
 
 def write(d):
@@ -163,4 +231,6 @@ def write(d):
 
 
 if __name__ == "__main__":
-    write(fetch())
+    data = fetch()
+    write(data)
+    update_readme(data["merged_list"])
