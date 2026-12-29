@@ -226,16 +226,15 @@ def city_card(d, today=None):
     total, peak = sum(counts), max(counts)
     best = dates[counts.index(peak)]
     weeks = (len(dates) + 6) // 7
-    green = "#3fb950"
     step_x, step_y = 10.5, 4.7
 
     def at(week, day):
         return 304 + (week - day) * step_x, 110 + (week + day) * step_y
 
-    body = STYLE + ('<defs><radialGradient id="sky" cx=".65" cy=".55" r=".7"><stop offset="0" stop-color="#12301c"/>'
+    body = STYLE + ('<defs><radialGradient id="sky" cx=".65" cy=".55" r=".7"><stop offset="0" stop-color="#1d1638"/>'
                     f'<stop offset="1" stop-color="{BG}"/></radialGradient></defs>'
                     '<rect x="2" y="2" width="876" height="436" rx="13" fill="url(#sky)"/>')
-    body += poly([at(0, 0), at(weeks, 0), at(weeks, 7), at(0, 7)], "#0f2416", ' stroke="#238636" stroke-opacity=".5"')
+    body += poly([at(0, 0), at(weeks, 0), at(weeks, 7), at(0, 7)], "#17132b", ' stroke="#6e40c9" stroke-opacity=".5"')
 
     rnd = random.Random(7)  # fixed seed, so unchanged data gives an unchanged file
     for i in sorted(range(len(dates)), key=lambda i: (i // 7 + i % 7, i // 7)):
@@ -245,11 +244,11 @@ def city_card(d, today=None):
         if not n:
             if rnd.random() < .3:
                 body += (f'<rect x="{x-.6:.1f}" y="{y-4:.1f}" width="1.2" height="4" fill="#3d2f1f"/>'
-                         f'<circle cx="{x:.1f}" cy="{y-6:.1f}" r="3" fill="#1f6f32"/>')
+                         f'<circle cx="{x:.1f}" cy="{y-6:.1f}" r="3" fill="#4b3a8c"/>')
             continue
         height = 8 + 70 * math.sqrt(n / peak)
         is_best = dates[i] == best
-        base = "#d29922" if is_best else ("#1f7a38", "#2a9446", green)[rnd.randrange(3)]
+        base = "#d29922" if is_best else ("#6e40c9", PURPLE, CYAN)[rnd.randrange(3)]
         corners = [at(week + .08, day + .08), at(week + .92, day + .08), at(week + .92, day + .92), at(week + .08, day + .92)]
         _, east, south, west = corners
         roof = [(px, py - height) for px, py in corners]
@@ -268,7 +267,7 @@ def city_card(d, today=None):
                      f'<circle class="s" cx="{x:.1f}" cy="{top-19:.1f}" r="3" fill="#fff1a8"/>')
         body += "</g>"
 
-    body += text(30, 42, "CONTRIBUTION CITY", 12, green, 700)
+    body += text(30, 42, "CONTRIBUTION CITY", 12, CYAN, 700)
     body += text(30, 82, f"{total:,}", 36, TEXT, 800)
     body += text(30, 102, "contributions in the last year", 12, MUTED)
     body += text(30, 128, f"{sum(1 for n in counts if n)} active days", 12, TEXT, 600)
@@ -287,7 +286,7 @@ def city_card(d, today=None):
     for r in (18, 36, 54):
         body += poly([spoke(i, r) for i in range(5)], "none", f' stroke="{BORDER}"')
     body += poly([spoke(i, 54 * min(1, math.log10(v + 1) / 3)) for i, (_, v) in enumerate(axes)],
-                 green, f' fill-opacity=".3" stroke="{green}" stroke-width="1.5"')
+                 CYAN, f' fill-opacity=".3" stroke="{CYAN}" stroke-width="1.5"')
     for i, (label, value) in enumerate(axes):
         x, y = spoke(i, 68)
         body += text(round(x), round(y + 4), label, 10, MUTED, 400, "middle")
