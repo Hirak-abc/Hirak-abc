@@ -1,7 +1,9 @@
 """Builds the profile cards (profile/*.svg) and the recently-merged list in README.md."""
 import datetime as dt
 import json
+import math
 import os
+import random
 import re
 import urllib.parse
 import urllib.request
@@ -60,7 +62,7 @@ def fetch():
         page = gql("""query($u:String!,$c:String){user(login:$u){
           repositories(first:100,after:$c,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){
             pageInfo{hasNextPage endCursor}
-            nodes{stargazerCount languages(first:10){edges{size node{name color}}}}}}}""",
+            nodes{stargazerCount forkCount languages(first:10){edges{size node{name color}}}}}}}""",
                    u=USER, c=cursor)["user"]["repositories"]
         repos += page["nodes"]
         if not page["pageInfo"]["hasNextPage"]:
@@ -93,7 +95,7 @@ def fetch():
     return {
         "stars": sum(r["stargazerCount"] for r in repos), "commits": commits,
         "prs": user["pullRequests"]["totalCount"], "issues": user["issues"]["totalCount"],
-        "reviews": reviews, "repos": len(repos), "followers": user["followers"]["totalCount"],
+        "reviews": reviews, "repos": len(repos), "forks": sum(r["forkCount"] for r in repos), "followers": user["followers"]["totalCount"],
         "years": (dt.date.today() - created).days // 365, "total": total,
         "days": days, "langs": langs, "merged_list": merged, "merged": len(merged),
         "projects": len({p["repo"] for p in merged}), "languages": len(langs),
@@ -205,6 +207,102 @@ def trophy_card(d):
     return card(880, 74 + 154 * ((len(earned) + 4) // 5), body)
 
 
+def shade(color, factor):
+    return "#" + "".join(f"{min(255, int(int(color[i:i+2], 16) * factor)):02x}" for i in (1, 3, 5))
+
+
+def poly(points, fill, extra=""):
+    pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
+    return f'<polygon points="{pts}" fill="{fill}"{extra}/>'
+
+
+def city_card(d, today=None):
+    """The last year of contributions as an isometric city: one lot per day."""
+    today = today or dt.date.today()
+    start = today - dt.timedelta(days=364)
+    start -= dt.timedelta(days=(start.weekday() + 1) % 7)  # back to a Sunday
+    dates = [start + dt.timedelta(days=i) for i in range((today - start).days + 1)]
+    counts = [d["days"].get(x.isoformat(), 0) for x in dates]
+    total, peak = sum(counts), max(counts)
+    best = dates[counts.index(peak)]
+    weeks = (len(dates) + 6) // 7
+    green = "#3fb950"
+    step_x, step_y = 10.5, 4.7
+
+    def at(week, day):
+        return 304 + (week - day) * step_x, 110 + (week + day) * step_y
+
+    body = STYLE + ('<defs><radialGradient id="sky" cx=".65" cy=".55" r=".7"><stop offset="0" stop-color="#12301c"/>'
+                    f'<stop offset="1" stop-color="{BG}"/></radialGradient></defs>'
+                    '<rect x="2" y="2" width="876" height="436" rx="13" fill="url(#sky)"/>')
+    body += poly([at(0, 0), at(weeks, 0), at(weeks, 7), at(0, 7)], "#0f2416", ' stroke="#238636" stroke-opacity=".5"')
+
+    rnd = random.Random(7)  # fixed seed, so unchanged data gives an unchanged file
+    for i in sorted(range(len(dates)), key=lambda i: (i // 7 + i % 7, i // 7)):
+        week, day = divmod(i, 7)
+        n = counts[i]
+        x, y = at(week + .5, day + .5)
+        if not n:
+            if rnd.random() < .3:
+                body += (f'<rect x="{x-.6:.1f}" y="{y-4:.1f}" width="1.2" height="4" fill="#3d2f1f"/>'
+                         f'<circle cx="{x:.1f}" cy="{y-6:.1f}" r="3" fill="#1f6f32"/>')
+            continue
+        height = 8 + 70 * math.sqrt(n / peak)
+        is_best = dates[i] == best
+        base = "#d29922" if is_best else ("#1f7a38", "#2a9446", green)[rnd.randrange(3)]
+        corners = [at(week + .08, day + .08), at(week + .92, day + .08), at(week + .92, day + .92), at(week + .08, day + .92)]
+        _, east, south, west = corners
+        roof = [(px, py - height) for px, py in corners]
+        body += f'<g><title>{dates[i].isoformat()}: {n}</title>'
+        body += poly([west, south, roof[2], roof[3]], shade(base, .55))
+        body += poly([south, east, roof[1], roof[2]], shade(base, .8))
+        body += poly(roof, shade(base, 1.25))
+        for floor in range(1, int(height // 9)):
+            for a, b in ((west, south), (south, east)):
+                if rnd.random() < .35:
+                    wx, wy = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - floor * 9
+                    body += f'<rect x="{wx-1:.1f}" y="{wy:.1f}" width="2" height="3" fill="#f2e088"/>'
+        if is_best:
+            top = y - height
+            body += (f'<line x1="{x:.1f}" y1="{top:.1f}" x2="{x:.1f}" y2="{top-18:.1f}" stroke="{GOLD}" stroke-width="1.5"/>'
+                     f'<circle class="s" cx="{x:.1f}" cy="{top-19:.1f}" r="3" fill="#fff1a8"/>')
+        body += "</g>"
+
+    body += text(30, 42, "CONTRIBUTION CITY", 12, green, 700)
+    body += text(30, 82, f"{total:,}", 36, TEXT, 800)
+    body += text(30, 102, "contributions in the last year", 12, MUTED)
+    body += text(30, 128, f"{sum(1 for n in counts if n)} active days", 12, TEXT, 600)
+    if peak:
+        body += text(30, 146, f"Busiest day: {peak} \u00b7 {best.strftime('%d %b %Y')}", 12, MUTED)
+    body += text(30, 164, f"\u2605 {d['stars']:,} stars across my projects \u00b7 {d['forks']:,} forks", 12, MUTED)
+
+    # radar of all-time activity on a log scale: 1,000 or more reaches the rim
+    axes = [("Commit", d["commits"]), ("Issue", d["issues"]), ("PullReq", d["prs"]),
+            ("Review", d["reviews"]), ("Repo", d["repos"])]
+
+    def spoke(i, r):
+        angle = math.radians(-90 + i * 72)
+        return 782 + r * math.cos(angle), 98 + r * math.sin(angle)
+
+    for r in (18, 36, 54):
+        body += poly([spoke(i, r) for i in range(5)], "none", f' stroke="{BORDER}"')
+    body += poly([spoke(i, 54 * min(1, math.log10(v + 1) / 3)) for i, (_, v) in enumerate(axes)],
+                 green, f' fill-opacity=".3" stroke="{green}" stroke-width="1.5"')
+    for i, (label, value) in enumerate(axes):
+        x, y = spoke(i, 68)
+        body += text(round(x), round(y + 4), label, 10, MUTED, 400, "middle")
+
+    size_total = sum(size for size, _ in d["langs"].values()) or 1
+    x = 30
+    for name, (size, color) in sorted(d["langs"].items(), key=lambda kv: -kv[1][0])[:5]:
+        label = f"{name} {100 * size / size_total:.0f}%"
+        body += f'<circle cx="{x}" cy="417" r="4" fill="{color}"/>' + text(x + 9, 421, label, 11, TEXT)
+        x += 28 + int(len(label) * 6)
+    body += text(850, 421, f"{dates[0].strftime('%d %b %Y')} to {today.strftime('%d %b %Y')} \u00b7 refreshes daily",
+                 10, MUTED, 400, "end")
+    return card(880, 440, body)
+
+
 def md(value):
     """Keeps a pull request title from being read as Markdown or HTML."""
     return re.sub(r"([\\`*_\[\]|@#])", r"\\\1", escape(value, quote=False))
@@ -225,7 +323,8 @@ def update_readme(prs, path="README.md", limit=6):
 
 def write(d):
     os.makedirs(OUT, exist_ok=True)
-    for name, svg in (("stats", stats_card(d)), ("languages", langs_card(d)), ("trophies", trophy_card(d))):
+    for name, svg in (("stats", stats_card(d)), ("languages", langs_card(d)), ("trophies", trophy_card(d)),
+                      ("city", city_card(d))):
         with open(f"{OUT}/{name}.svg", "w", encoding="utf-8") as f:
             f.write(svg)
 

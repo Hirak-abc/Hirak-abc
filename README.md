@@ -125,6 +125,10 @@
 
 <div align="center">
 
+### 🏙️ Contribution City
+
+<img src="./profile/city.svg" width="100%" alt="My last year of GitHub contributions drawn as a city" />
+
 ### 🏆 GitHub Trophies
 
 <img src="./profile/trophies.svg" width="100%" alt="GitHub trophies" />
