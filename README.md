@@ -105,12 +105,12 @@
 #### ⚡ Recently Merged
 
 <!--RECENT:START-->
+- 🟣 [scan: check agent logs inside WSL from Windows (\#35)](https://github.com/Mayanknishad9/agentleak/pull/46) · **agentleak** · 29 Dec 2026
 - 🟣 [fix: handle DOCX export edge cases](https://github.com/praveshjainnn/CollabAI/pull/29) · **CollabAI** · 28 Dec 2026
 - 🟣 [test: add DOCX export tests and edge cases](https://github.com/praveshjainnn/CollabAI/pull/28) · **CollabAI** · 28 Dec 2026
 - 🟣 [fix(web): compare screener income only with same-currency schemes (\#402)](https://github.com/SynthReaper/Kenri/pull/465) · **Kenri** · 28 Dec 2026
 - 🟣 [feat(WC101): check the targets of mock.patch](https://github.com/NAMAN-VERMA-02/wirecheck/pull/394) · **wirecheck** · 28 Dec 2026
 - 🟣 [Feat/wc202 async callers](https://github.com/NAMAN-VERMA-02/wirecheck/pull/391) · **wirecheck** · 28 Dec 2026
-- 🟣 [feat(WC103): check module attributes in Jupyter notebooks (\#279)](https://github.com/NAMAN-VERMA-02/wirecheck/pull/387) · **wirecheck** · 28 Dec 2026
 <!--RECENT:END-->
 
 <details>
