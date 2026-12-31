@@ -1,4 +1,4 @@
-"""Builds the profile cards (profile/*.svg) and the recently-merged list in README.md."""
+"""Builds the profile cards (profile/*.svg) and the open source sections of README.md."""
 import datetime as dt
 import json
 import math
@@ -49,7 +49,7 @@ def merged_prs():
             break
         page += 1
     prs = [{"repo": i["repository_url"].split("/repos/")[1], "title": i["title"], "url": i["html_url"],
-            "merged": i["pull_request"]["merged_at"][:10]} for i in items]
+            "merged": i["pull_request"]["merged_at"]} for i in items]
     return sorted((p for p in prs if p["repo"] not in SKIP), key=lambda p: p["merged"], reverse=True)
 
 
@@ -312,10 +312,77 @@ def update_readme(prs, path="README.md", limit=6):
         readme = f.read()
     lines = []
     for p in prs[:limit]:
-        date = dt.date.fromisoformat(p["merged"]).strftime("%d %b %Y")
+        date = dt.date.fromisoformat(p["merged"][:10]).strftime("%d %b %Y")
         lines.append(f'- 🟣 [{md(p["title"])}]({p["url"]}) · **{p["repo"].split("/")[1]}** · {date}')
     block = "<!--RECENT:START-->\n" + "\n".join(lines) + "\n<!--RECENT:END-->"
     new = re.sub(r"<!--RECENT:START-->.*?<!--RECENT:END-->", lambda _: block, readme, flags=re.S)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(new)
+
+
+# hand-written card text; any other project shows its GitHub description and latest PR titles
+CARDS = {
+    'NAMAN-VERMA-02/wirecheck': (
+        'Checks whether a coding agent\'s "done, tests pass" is actually true.',
+        ['Checks for Jupyter notebook code cells', 'Checks for <code>mock.patch</code> targets and async callers', 'Claim checks for lint, types, dependencies and partial test runs']),
+    'praveshjainnn/CollabAI': (
+        'A real-time collaborative document editor with AI.',
+        ['Wrote tests for DOCX export', 'Then fixed the five export bugs those tests found']),
+    'bhav-17/DineOS': (
+        'Multi-tenant restaurant management with Next.js, Supabase and Razorpay.',
+        ['Blocked dine-in orders outside opening hours', 'Fixed refund lookups stopping at 100 results']),
+    'SynthReaper/Kenri': (
+        'A public benefits directory that checks eligibility privately in your browser.',
+        ['Stopped the screener comparing incomes across different currencies']),
+    'Mayanknishad9/agentleak': (
+        'Finds and redacts secrets that AI coding agents saved to disk.',
+        ['Added scanning of agent logs inside WSL from Windows']),
+}
+
+
+def repo_description(repo):
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{repo}",
+        headers={"Authorization": f"bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"})
+    with urllib.request.urlopen(req, timeout=60) as res:
+        return json.load(res)["description"] or ""
+
+
+def featured(prs):
+    """The project with the most merged PRs, then the three others merged into most recently."""
+    repos = {}
+    for p in prs:  # newest first, so the dict is ordered by latest merge
+        repos.setdefault(p["repo"], []).append(p)
+    if not repos:
+        return []
+    top = max(repos, key=lambda r: len(repos[r]))  # a tie goes to the more recent one
+    return [(r, repos[r]) for r in [top] + [r for r in repos if r != top][:3]]
+
+
+def project_card(repo, prs):
+    name, n = repo.split("/")[1], len(prs)
+    if repo in CARDS:
+        about, points = CARDS[repo]
+    else:
+        about = escape(repo_description(repo), quote=False)
+        points = [escape(p["title"], quote=False) for p in prs[:3]]
+    word = "PR" if n == 1 else "PRs"
+    query = f"https://github.com/{repo}/pulls?q=is%3Apr+author%3A{USER}+is%3Amerged"
+    items = "".join(f"<li>{point}</li>" for point in points)
+    return (f'<td width="50%" valign="top">\n<h4><a href="https://github.com/{repo}">{name}</a></h4>\n'
+            f'<a href="{query}"><img src="https://img.shields.io/badge/merged_{word}-{n}-8957e5?style=flat-square'
+            f'&logo=git&logoColor=white" alt="{n} merged {word}" /></a>\n<p>{about}</p>\n<ul>{items}</ul>\n</td>')
+
+
+def update_projects(prs, path="README.md"):
+    with open(path, encoding="utf-8") as f:
+        readme = f.read()
+    cards = [project_card(repo, mine) for repo, mine in featured(prs)]
+    rows = ["<tr>\n" + "\n".join(cards[i:i + 2]) + "\n</tr>" for i in range(0, len(cards), 2)]
+    projects = len({p["repo"] for p in prs})
+    block = (f"<!--PROJECTS:START-->\n**{len(prs)} merged pull requests across {projects} projects**\n\n"
+             "<table>\n" + "\n".join(rows) + "\n</table>\n<!--PROJECTS:END-->")
+    new = re.sub(r"<!--PROJECTS:START-->.*?<!--PROJECTS:END-->", lambda _: block, readme, flags=re.S)
     with open(path, "w", encoding="utf-8") as f:
         f.write(new)
 
@@ -332,3 +399,4 @@ if __name__ == "__main__":
     data = fetch()
     write(data)
     update_readme(data["merged_list"])
+    update_projects(data["merged_list"])
