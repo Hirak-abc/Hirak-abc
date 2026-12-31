@@ -69,7 +69,8 @@
 
 ### 🌍 Open Source Contributions
 
-**12 merged pull requests across 4 projects**
+<!--PROJECTS:START-->
+**13 merged pull requests across 5 projects**
 
 <table>
 <tr>
@@ -80,27 +81,28 @@
 <ul><li>Checks for Jupyter notebook code cells</li><li>Checks for <code>mock.patch</code> targets and async callers</li><li>Claim checks for lint, types, dependencies and partial test runs</li></ul>
 </td>
 <td width="50%" valign="top">
+<h4><a href="https://github.com/Mayanknishad9/agentleak">agentleak</a></h4>
+<a href="https://github.com/Mayanknishad9/agentleak/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged"><img src="https://img.shields.io/badge/merged_PR-1-8957e5?style=flat-square&logo=git&logoColor=white" alt="1 merged PR" /></a>
+<p>Finds and redacts secrets that AI coding agents saved to disk.</p>
+<ul><li>Added scanning of agent logs inside WSL from Windows</li></ul>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <h4><a href="https://github.com/praveshjainnn/CollabAI">CollabAI</a></h4>
 <a href="https://github.com/praveshjainnn/CollabAI/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged"><img src="https://img.shields.io/badge/merged_PRs-2-8957e5?style=flat-square&logo=git&logoColor=white" alt="2 merged PRs" /></a>
 <p>A real-time collaborative document editor with AI.</p>
 <ul><li>Wrote tests for DOCX export</li><li>Then fixed the five export bugs those tests found</li></ul>
 </td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<h4><a href="https://github.com/bhav-17/DineOS">DineOS</a></h4>
-<a href="https://github.com/bhav-17/DineOS/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged"><img src="https://img.shields.io/badge/merged_PRs-2-8957e5?style=flat-square&logo=git&logoColor=white" alt="2 merged PRs" /></a>
-<p>Multi-tenant restaurant management with Next.js, Supabase and Razorpay.</p>
-<ul><li>Blocked dine-in orders outside opening hours</li><li>Fixed refund lookups stopping at 100 results</li></ul>
-</td>
 <td width="50%" valign="top">
 <h4><a href="https://github.com/SynthReaper/Kenri">Kenri</a></h4>
-<a href="https://github.com/SynthReaper/Kenri/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged"><img src="https://img.shields.io/badge/merged_PRs-1-8957e5?style=flat-square&logo=git&logoColor=white" alt="1 merged PRs" /></a>
+<a href="https://github.com/SynthReaper/Kenri/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged"><img src="https://img.shields.io/badge/merged_PR-1-8957e5?style=flat-square&logo=git&logoColor=white" alt="1 merged PR" /></a>
 <p>A public benefits directory that checks eligibility privately in your browser.</p>
 <ul><li>Stopped the screener comparing incomes across different currencies</li></ul>
 </td>
 </tr>
 </table>
+<!--PROJECTS:END-->
 
 #### ⚡ Recently Merged
 
