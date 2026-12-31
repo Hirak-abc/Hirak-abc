@@ -70,13 +70,13 @@
 ### 🌍 Open Source Contributions
 
 <!--PROJECTS:START-->
-**13 merged pull requests across 5 projects**
+**14 merged pull requests across 5 projects**
 
 <table>
 <tr>
 <td width="50%" valign="top">
 <h4><a href="https://github.com/NAMAN-VERMA-02/wirecheck">wirecheck</a></h4>
-<a href="https://github.com/NAMAN-VERMA-02/wirecheck/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged"><img src="https://img.shields.io/badge/merged_PRs-7-8957e5?style=flat-square&logo=git&logoColor=white" alt="7 merged PRs" /></a>
+<a href="https://github.com/NAMAN-VERMA-02/wirecheck/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged"><img src="https://img.shields.io/badge/merged_PRs-8-8957e5?style=flat-square&logo=git&logoColor=white" alt="8 merged PRs" /></a>
 <p>Checks whether a coding agent's "done, tests pass" is actually true.</p>
 <ul><li>Checks for Jupyter notebook code cells</li><li>Checks for <code>mock.patch</code> targets and async callers</li><li>Claim checks for lint, types, dependencies and partial test runs</li></ul>
 </td>
@@ -107,12 +107,12 @@
 #### ⚡ Recently Merged
 
 <!--RECENT:START-->
+- 🟣 [fix(claims): see partial test runs behind docker compose run and conda run](https://github.com/NAMAN-VERMA-02/wirecheck/pull/522) · **wirecheck** · 31 Dec 2026
 - 🟣 [scan: check agent logs inside WSL from Windows (\#35)](https://github.com/Mayanknishad9/agentleak/pull/46) · **agentleak** · 29 Dec 2026
 - 🟣 [fix: handle DOCX export edge cases](https://github.com/praveshjainnn/CollabAI/pull/29) · **CollabAI** · 28 Dec 2026
 - 🟣 [test: add DOCX export tests and edge cases](https://github.com/praveshjainnn/CollabAI/pull/28) · **CollabAI** · 28 Dec 2026
 - 🟣 [fix(web): compare screener income only with same-currency schemes (\#402)](https://github.com/SynthReaper/Kenri/pull/465) · **Kenri** · 28 Dec 2026
 - 🟣 [feat(WC101): check the targets of mock.patch](https://github.com/NAMAN-VERMA-02/wirecheck/pull/394) · **wirecheck** · 28 Dec 2026
-- 🟣 [Feat/wc202 async callers](https://github.com/NAMAN-VERMA-02/wirecheck/pull/391) · **wirecheck** · 28 Dec 2026
 <!--RECENT:END-->
 
 <details>
