@@ -70,7 +70,7 @@
 ### 🌍 Open Source Contributions
 
 <!--PROJECTS:START-->
-**14 merged pull requests across 5 projects**
+**16 merged pull requests across 6 projects**
 
 <table>
 <tr>
@@ -81,24 +81,24 @@
 <ul><li>Checks for Jupyter notebook code cells</li><li>Checks for <code>mock.patch</code> targets and async callers</li><li>Claim checks for lint, types, dependencies and partial test runs</li></ul>
 </td>
 <td width="50%" valign="top">
-<h4><a href="https://github.com/Mayanknishad9/agentleak">agentleak</a></h4>
-<a href="https://github.com/Mayanknishad9/agentleak/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged"><img src="https://img.shields.io/badge/merged_PR-1-8957e5?style=flat-square&logo=git&logoColor=white" alt="1 merged PR" /></a>
-<p>Finds and redacts secrets that AI coding agents saved to disk.</p>
-<ul><li>Added scanning of agent logs inside WSL from Windows</li></ul>
+<h4><a href="https://github.com/Arxana04/Morphora">Morphora</a></h4>
+<a href="https://github.com/Arxana04/Morphora/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged"><img src="https://img.shields.io/badge/merged_PR-1-8957e5?style=flat-square&logo=git&logoColor=white" alt="1 merged PR" /></a>
+<p>Create and customize 3D anime characters in your browser, by hand or with an AI assistant. Preview animations and export rigged glTF models for your game.</p>
+<ul><li>fix(studio): show errors in Saved Characters and fit long copy names</li></ul>
 </td>
 </tr>
 <tr>
+<td width="50%" valign="top">
+<h4><a href="https://github.com/Mayanknishad9/agentleak">agentleak</a></h4>
+<a href="https://github.com/Mayanknishad9/agentleak/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged"><img src="https://img.shields.io/badge/merged_PRs-2-8957e5?style=flat-square&logo=git&logoColor=white" alt="2 merged PRs" /></a>
+<p>Finds and redacts secrets that AI coding agents saved to disk.</p>
+<ul><li>Added scanning of agent logs inside WSL from Windows</li></ul>
+</td>
 <td width="50%" valign="top">
 <h4><a href="https://github.com/praveshjainnn/CollabAI">CollabAI</a></h4>
 <a href="https://github.com/praveshjainnn/CollabAI/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged"><img src="https://img.shields.io/badge/merged_PRs-2-8957e5?style=flat-square&logo=git&logoColor=white" alt="2 merged PRs" /></a>
 <p>A real-time collaborative document editor with AI.</p>
 <ul><li>Wrote tests for DOCX export</li><li>Then fixed the five export bugs those tests found</li></ul>
-</td>
-<td width="50%" valign="top">
-<h4><a href="https://github.com/SynthReaper/Kenri">Kenri</a></h4>
-<a href="https://github.com/SynthReaper/Kenri/pulls?q=is%3Apr+author%3AHirak-abc+is%3Amerged"><img src="https://img.shields.io/badge/merged_PR-1-8957e5?style=flat-square&logo=git&logoColor=white" alt="1 merged PR" /></a>
-<p>A public benefits directory that checks eligibility privately in your browser.</p>
-<ul><li>Stopped the screener comparing incomes across different currencies</li></ul>
 </td>
 </tr>
 </table>
@@ -107,12 +107,12 @@
 #### ⚡ Recently Merged
 
 <!--RECENT:START-->
+- 🟣 [fix(studio): show errors in Saved Characters and fit long copy names](https://github.com/Arxana04/Morphora/pull/179) · **Morphora** · 31 Dec 2026
+- 🟣 [adapters: scan Copilot Chat history in VS Code](https://github.com/Mayanknishad9/agentleak/pull/135) · **agentleak** · 31 Dec 2026
 - 🟣 [fix(claims): see partial test runs behind docker compose run and conda run](https://github.com/NAMAN-VERMA-02/wirecheck/pull/522) · **wirecheck** · 31 Dec 2026
 - 🟣 [scan: check agent logs inside WSL from Windows (\#35)](https://github.com/Mayanknishad9/agentleak/pull/46) · **agentleak** · 29 Dec 2026
 - 🟣 [fix: handle DOCX export edge cases](https://github.com/praveshjainnn/CollabAI/pull/29) · **CollabAI** · 28 Dec 2026
 - 🟣 [test: add DOCX export tests and edge cases](https://github.com/praveshjainnn/CollabAI/pull/28) · **CollabAI** · 28 Dec 2026
-- 🟣 [fix(web): compare screener income only with same-currency schemes (\#402)](https://github.com/SynthReaper/Kenri/pull/465) · **Kenri** · 28 Dec 2026
-- 🟣 [feat(WC101): check the targets of mock.patch](https://github.com/NAMAN-VERMA-02/wirecheck/pull/394) · **wirecheck** · 28 Dec 2026
 <!--RECENT:END-->
 
 <details>
